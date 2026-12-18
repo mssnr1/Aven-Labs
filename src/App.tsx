@@ -58,14 +58,22 @@ function useOpenRoutine() {
     }
   }, [])
   const open = useCallback((next: string) => {
-    history.pushState({ routine: next }, '', ROUTE + encodeURIComponent(next))
+    try {
+      history.pushState({ routine: next }, '', ROUTE + encodeURIComponent(next))
+    } catch {
+      // Some embedded views do not allow changing the address; the routine still opens.
+    }
     setId(next)
   }, [])
   const close = useCallback(() => {
     // Opened from here: go back, so the history stays as it was. Opened by a link: just drop the address.
     if ((history.state as { routine?: string } | null)?.routine) history.back()
     else {
-      history.replaceState(null, '', location.pathname + location.search)
+      try {
+        history.replaceState(null, '', location.pathname + location.search)
+      } catch {
+        // As above.
+      }
       setId(null)
     }
   }, [])
