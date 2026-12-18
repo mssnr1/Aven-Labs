@@ -197,6 +197,10 @@ function Intro({ routine, onStart, onClose }: { routine: Routine; onStart: () =>
         </p>
         <h1 className="display">{routine.name}</h1>
         <p className="lead">{routine.lead}</p>
+        <button type="button" className="btn-solid" onClick={onStart}>
+          <PlayIcon /> Starten
+        </button>
+        <h2 className="eyebrow intro-head">So läuft sie ab</h2>
         <RoutineBar routine={routine} className="rbar-lg" />
         <ol className="blocks">
           {routineBlocks(routine).map((b, i) => {
@@ -219,12 +223,7 @@ function Intro({ routine, onStart, onClose }: { routine: Routine; onStart: () =>
             )
           })}
         </ol>
-      </div>
-      <div className="intro-cta">
-        <button type="button" className="btn-solid" onClick={onStart}>
-          <PlayIcon /> Starten
-        </button>
-        <p className="fine">Alles läuft hier nacheinander, der Bildschirm bleibt an. Bei Schmerzen oder Schwindel abbrechen. Keine medizinische Beratung.</p>
+        <p className="fine intro-fine">Alles läuft hier nacheinander, der Bildschirm bleibt an. Bei Schmerzen oder Schwindel abbrechen. Keine medizinische Beratung.</p>
       </div>
     </div>
   )
